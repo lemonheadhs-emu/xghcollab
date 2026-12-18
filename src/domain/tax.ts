@@ -16,6 +16,6 @@ export function taxRateBps(region: string): number {
 
 export function taxCents(subtotalCents: number, region: string): number {
   // Round to the nearest cent: truncating under-collects tax on every order
-  // whose tax lands on a fraction of a cent. 2026-12-18:lemonheadhs
+  // whose tax lands on a fraction of a cent. 2026-12-18 by lemonheadhs
   return Math.round((subtotalCents * taxRateBps(region)) / 10_000);
 }
