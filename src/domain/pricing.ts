@@ -15,6 +15,7 @@ export function priceSubtotal(lines: PriceableLine[]): number {
   return lines.reduce((sum, line) => sum + line.quantity * line.unitPriceCents, 0);
 }
 
+// test!!
 export function priceOrder(
   lines: PriceableLine[],
   region: string,
