@@ -131,6 +131,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.event.pull_request.base.ref }}
+          persist-credentials: false
       - name: An owner who is not the author must have approved
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -150,6 +151,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.event.pull_request.base.ref }}
+          persist-credentials: false
       - name: The branch name follows the convention
         env:
           PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
