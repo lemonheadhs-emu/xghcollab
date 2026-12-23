@@ -55,6 +55,17 @@ jobs:
         with:
           args: dir --no-banner --redact --exit-code 1 .
 
+      - name: Dependency scan (osv-scanner)
+        uses: docker://ghcr.io/google/osv-scanner:v2.0.0-beta1
+        with:
+          args: scan source -r ./
+
+      - name: Semgrep
+        uses: docker://semgrep/semgrep:1.189.0
+        with:
+          entrypoint: semgrep
+          args: scan --config .semgrep --error --quiet
+
       # No `with: version:` here. The action reads the version from the
       # packageManager field in package.json, and it throws "Multiple versions
       # of pnpm specified" when the two disagree - which would fail every

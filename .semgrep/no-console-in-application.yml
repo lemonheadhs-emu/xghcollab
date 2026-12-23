@@ -1,0 +1,9 @@
+rules:
+  - id: no-console-in-application
+    message: console.log must not be used in application code.
+    severity: ERROR
+    languages: [typescript, javascript]
+    paths:
+      include:
+        - 'src/application/**'
+    pattern: console.log(...)
