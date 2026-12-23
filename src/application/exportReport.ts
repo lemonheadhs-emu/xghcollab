@@ -2,6 +2,13 @@ import type { Order } from '../domain/order.js';
 
 const COLUMNS = 'order_id,customer_id,region,placed_at,sku,quantity,unit_price_cents';
 
+const RISKY_PREFIX = /^[=+\-@\t\r]/;
+
+function csvCell(value: string): string {
+  const safe = RISKY_PREFIX.test(value) ? `'${value}` : value;
+  return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+}
+
 export function toCsv(orders: Order[]): string {
   const rows: string[] = [];
   for (const order of orders) {
@@ -15,7 +22,9 @@ export function toCsv(orders: Order[]): string {
           line.sku,
           String(line.quantity),
           String(line.unitPriceCents),
-        ].join(','),
+        ]
+          .map((s) => csvCell(String(s)))
+          .join(','),
       );
     }
   }
