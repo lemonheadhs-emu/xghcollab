@@ -116,6 +116,15 @@ not a duplicate.
 **If it stalls:** an issue that cannot be written down is usually a problem that
 has not been agreed yet. That is a discussion, not an issue — see step 2.
 
+**Typical commands:**
+
+```bash
+gh issue create --title "Export order report as CSV" --label "enhancement" --label "standard"
+gh issue list --label "needs-triage" --state open
+```
+
+**Keywords:** [GitHub Issues](https://docs.github.com/en/issues) · [Issue types](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types) · [Issue and pull request templates](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates) · [Discussions](https://docs.github.com/en/discussions)
+
 ## 2. Classify
 
 Before anyone writes code, the change gets a **tier**. The tier decides how
@@ -153,6 +162,15 @@ refactor of leaf code is not.
 **If it stalls:** if nobody can agree on the tier, the change is not yet
 understood. Start a discussion.
 
+**Typical commands:**
+
+```bash
+gh issue edit 42 --add-label "elevated"
+gh api repos/<owner>/<repo>/rulesets --jq '.[] | {id, name, target}'
+```
+
+**Keywords:** [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets) · [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) · [About teams](https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams)
+
 ## 3. Plan
 
 The change is scoped before it is written. This is the step people skip, and
@@ -178,6 +196,15 @@ stranger.
 
 **If it stalls:** if the criteria cannot be written, the change is too vague to
 build. Go back to intake and state the problem more precisely.
+
+**Typical commands:**
+
+```bash
+gh project item-add <project-number> --owner <org> --url https://github.com/<org>/<repo>/issues/42
+gh issue edit 42 --add-milestone "v1.4"
+```
+
+**Keywords:** [About Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects) · [Iteration fields](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields) · [Customizing views](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project) · [Planning and tracking work](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/planning-and-tracking-work-for-your-team-or-project)
 
 ## 4. Build
 
@@ -211,6 +238,15 @@ and the checks have run at least once.
 **If it stalls:** if the change has grown past its criteria, stop and split it
 rather than continuing. See step 3.
 
+**Typical commands:**
+
+```bash
+git switch -c feat/42-export-report && git commit -am "feat: export the order report as CSV"
+gh pr create --title "Export order report as CSV" --body "Fixes #42"
+```
+
+**Keywords:** [Branches](https://docs.github.com/en/pull-requests/reference/branches) · [Commits](https://docs.github.com/en/pull-requests/reference/commits) · [Push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection) · [Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+
 ## 5. Review
 
 A reviewer responds. This is a state machine, not a favour — see
@@ -239,6 +275,15 @@ the merge, and no thread is open.
 **If it stalls:** if the reviewer and the author cannot agree, the area owner
 decides. The decision and its reason go on the pull request.
 
+**Typical commands:**
+
+```bash
+gh pr review 42 --request-changes --body "the filter type is too loose"
+gh pr review 42 --approve
+```
+
+**Keywords:** [Pull request reviews](https://docs.github.com/en/pull-requests/reference/pull-request-reviews) · [Required reviews](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews) · [Commenting on a pull request](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/commenting-on-a-pull-request) · [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
+
 ## 6. Verify
 
 The automated checks decide, not a person's confidence. A check that runs "when
@@ -263,6 +308,15 @@ skipped.
 **If it stalls:** if a check has been failing for everyone, the check is the
 problem. Fix the check in its own pull request so it can be reviewed on its
 own merits.
+
+**Typical commands:**
+
+```bash
+gh run list --workflow ci.yml --branch feat/42-export-report
+gh api repos/<owner>/<repo>/commits/<sha>/check-runs --jq '.check_runs[] | "\(.name) \(.conclusion)"'
+```
+
+**Keywords:** [GitHub Actions](https://docs.github.com/en/actions) · [Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) · [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 
 ## 7. Ship
 
@@ -297,6 +351,15 @@ plainly why it is not.
 **If it stalls:** if the production deployment is waiting, someone has to
 approve or reject it. Rejecting is a normal outcome and is recorded as one.
 
+**Typical commands:**
+
+```bash
+gh workflow run release.yml --ref main -f target=production
+gh release create v0.1.2 --generate-notes --title "v0.1.2"
+```
+
+**Keywords:** [Managing environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) · [Reviewing deployments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments) · [About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) · [Automatically merging a pull request](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request)
+
 ## 8. Run
 
 The change is in production. Now find out whether it is working.
@@ -319,6 +382,15 @@ back and the rollback is recorded.
 
 **If it stalls:** if you cannot tell whether it is working, that is the first
 thing to fix. See [Observability](#observability).
+
+**Typical commands:**
+
+```bash
+gh api repos/<owner>/<repo>/deployments --jq '.[] | "\(.id) \(.environment) \(.created_at)"'
+gh run list --workflow release.yml --limit 5
+```
+
+**Keywords:** [Viewing workflow run history](https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history) · [Managing environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) · [About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) · [Adding a security policy](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy)
 
 ## The concerns
 
@@ -349,6 +421,8 @@ and a vulnerability must not reach production by being nobody's job.
 - **Run** — If a credential does leak, the order is fixed: **rotate first, then
   remove, then record.** See [Incident response](#incident-response).
 
+**Keywords:** [Push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection) · [Configuring advanced setup for code scanning](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configuring-advanced-setup-for-code-scanning) · [Adding a security policy](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy)
+
 ### Quality
 
 The concern: what shipped is what was tested, and the tests mean something.
@@ -367,6 +441,8 @@ The concern: what shipped is what was tested, and the tests mean something.
   verified. It is promoted between environments, not rebuilt.
 - **Run** — A check that fails intermittently is fixed as a bug in the test,
   not re-run until it is green.
+
+**Keywords:** [GitHub Actions](https://docs.github.com/en/actions) · [Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 
 ### Observability
 
@@ -389,6 +465,8 @@ email.
 - **Run** — The signal is checked. A change with no signal is closed on the
   strength of the merge, which is not evidence.
 
+**Keywords:** [Viewing workflow run history](https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history) · [Managing environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) · [Workflow commands](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands)
+
 ### Traceability and records
 
 The concern: any question about who did what, when, and on whose authority has
@@ -407,6 +485,8 @@ an answer.
 - **Run** — The incident record, if there was one, names what happened and what
   was changed so it cannot happen the same way twice.
 
+**Keywords:** [Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) · [About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) · [Pull request reviews](https://docs.github.com/en/pull-requests/reference/pull-request-reviews)
+
 ## The recurring practices
 
 Work that is not per-change. Each of these has its own cadence, and each is a
@@ -423,6 +503,14 @@ stall at step 3.
 
 Planning also decides which Elevated changes need a decision record _before_
 the sprint starts, not during it.
+
+**Typical commands:**
+
+```bash
+gh project list --owner <org>
+```
+
+**Keywords:** [About Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects) · [Iteration fields](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields) · [Planning and tracking work](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/planning-and-tracking-work-for-your-team-or-project)
 
 ### Release management
 
@@ -447,6 +535,14 @@ objects and separate commands.
   something around it was not.** Say which one you did in the next release's
   notes.
 
+**Typical commands:**
+
+```bash
+gh release create v0.1.2 --generate-notes --title "v0.1.2"
+```
+
+**Keywords:** [About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) · [Releasing projects on GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github) · [Automatically merging a pull request](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request)
+
 ### Incident response
 
 Production is broken. Runs per event.
@@ -467,6 +563,14 @@ Production is broken. Runs per event.
 6. **Own the corrective work.** A corrective action has one owner, an absolute
    date, and an entry in the normal backlog. A postmortem without a corrective
    action is a reading exercise.
+
+**Typical commands:**
+
+```bash
+gh api repos/<owner>/<repo>/deployments/<id>/statuses --jq '.[] | "\(.state) \(.created_at)"'
+```
+
+**Keywords:** [Reviewing deployments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments) · [Push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection) · [Adding a security policy](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy)
 
 ### Access management and review
 
@@ -509,6 +613,14 @@ Who can do what, and what happens when someone leaves.
    first, then the acceptance, then the teams. A revoked credential cannot
    accept an invitation.
 
+**Typical commands:**
+
+```bash
+gh api orgs/<org>/teams/<team>/members --jq '.[].login'
+```
+
+**Keywords:** [About teams](https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams) · [Managing team access to an organization repository](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-team-access-to-an-organization-repository) · [Setting base permissions for an organization](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization)
+
 ### Deprecation
 
 Retiring a thing: a service, a feature, a dependency, a repository.
@@ -522,6 +634,14 @@ Retiring a thing: a service, a feature, a dependency, a repository.
    it was deleted and what replaced it.
 5. **Do not rewrite history.** A published tag stays published. If something
    must be corrected, correct it forward and say so.
+
+**Typical commands:**
+
+```bash
+gh api repos/<owner>/<repo>/environments --jq '.[].name'
+```
+
+**Keywords:** [About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) · [Managing environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) · [Setting base permissions for an organization](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization)
 
 ## The roles
 
