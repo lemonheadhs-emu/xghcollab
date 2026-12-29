@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # 🧪 Training artifact — part of the xghcollab curriculum, not part of the orders-api product.
-# Verifies that every file under docs/ carries a provenance footer naming a
-# real lab. Exits non-zero if any file is missing one.
+# Verifies that every file under docs/ carries a provenance footer. A lab
+# product names the lab that produced it, and that lab must exist. A
+# hand-authored document declares itself as one instead — there is no lab
+# behind it, and naming one would be a lie the audit trail then repeats.
+# Exits non-zero if any file is missing a footer.
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -45,6 +48,9 @@ while IFS= read -r file; do
   # footer as an example; matching several lines would splice several lab
   # numbers into one and make the lab lookup below meaningless.
   if ! footer="$(grep -m1 -E '^<!-- produced-by: Lab [0-9]{2} — [a-z0-9-]+ -->$' "$file")"; then
+    if grep -m1 -qE '^<!-- produced-by: hand-authored -->$' "$file"; then
+      continue
+    fi
     printf 'MISSING FOOTER  %s\n' "${file#"${REPO_ROOT}/"}"
     fail=$((fail + 1))
     continue
