@@ -5,15 +5,16 @@ work** on `orders-api`. Some describe how the work is done — the rules, and
 why each one is there — and are written by hand. One holds the research those
 rules were drawn from.
 
-| Path               | Contains                              | Produced in                                                    |
-| ------------------ | ------------------------------------- | -------------------------------------------------------------- |
-| `adr/`             | Architecture decision records         | Lab 02, Lab 12                                                 |
-| `api/`             | API reference                         | Lab 01, Lab 10                                                 |
-| `runbooks/`        | Operational runbooks                  | Lab 04, Lab 05, Lab 06, Lab 07, Lab 08, Lab 09, Lab 11, Lab 12 |
-| `onboarding/`      | Guides for new team members           | Lab 00                                                         |
-| `collaboration.md` | The GitHub collaboration process      | Hand-authored                                                  |
-| `sdlc.md`          | The development process               | Hand-authored                                                  |
-| `research/`        | Research behind the process documents | Hand-authorwritten                                             |
+| Path               | Contains                                | Produced in                                                    |
+| ------------------ | --------------------------------------- | -------------------------------------------------------------- |
+| `adr/`             | Architecture decision records           | Lab 02, Lab 12                                                 |
+| `api/`             | API reference                           | Lab 01, Lab 10                                                 |
+| `runbooks/`        | Operational runbooks                    | Lab 04, Lab 05, Lab 06, Lab 07, Lab 08, Lab 09, Lab 11, Lab 12 |
+| `onboarding/`      | Guides for new team members             | Lab 00                                                         |
+| `collaboration.md` | The GitHub collaboration process        | Hand-authored                                                  |
+| `sdlc.md`          | The development process                 | Hand-authored                                                  |
+| `ai-assistance.md` | AI assistance in the process — a try-on | Hand-authored                                                  |
+| `research/`        | Research behind the process documents   | Hand-authorwritten                                             |
 
 ## Provenance
 
