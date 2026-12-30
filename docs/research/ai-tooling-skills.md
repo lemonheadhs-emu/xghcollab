@@ -6,6 +6,12 @@
 > This note answers one question: **what do agent skill toolkits actually
 > impose on a team, and which of that can be made to hold?** It is a reference
 > note, not a proposal — the proposal is `docs/ai-assistance.md`.
+>
+> The proposal was subsequently split in two: the procedure is
+> [docs/ai-assistance.md](../ai-assistance.md), and the reasoning and the
+> mechanisms are [docs/ai-mechanics.md](../ai-mechanics.md). The section
+> references below are to the single-document draft this note was written
+> against.
 
 ## How this research was gathered, and what that costs it
 

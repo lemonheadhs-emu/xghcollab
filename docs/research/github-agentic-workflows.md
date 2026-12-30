@@ -8,6 +8,12 @@
 > process** — concretely enough to write the process document around it. It is
 > a reference note, not a proposal. The proposal is
 > [docs/ai-assistance.md](../ai-assistance.md).
+>
+> The proposal was subsequently split in two: the procedure is
+> [docs/ai-assistance.md](../ai-assistance.md), and the reasoning and the
+> mechanisms are [docs/ai-mechanics.md](../ai-mechanics.md). The section
+> references below — including the table in §11 — are to the single-document
+> draft this note was written against.
 
 ## How this research was gathered, and what that costs it
 
